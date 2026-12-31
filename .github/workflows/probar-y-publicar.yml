@@ -54,8 +54,26 @@ jobs:
           Write-Host 'Descarga alterada: rechazada'
           Stop-Process $web.Id
           exit 0
+  probar-sin-uv:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar en una PC que no tiene uv
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Get-Command uv -ErrorAction SilentlyContinue) { throw 'Esta PC ya tiene uv' }
+          New-Item -ItemType Directory -Force (Join-Path $env:APPDATA 'Claude') | Out-Null
+          'S' * 5000 | Set-Content -NoNewline -Encoding ascii si.txt
+          $env:MCP_TABLE_CPR_SI = '1'
+          cmd /c "INSTALAR.bat < si.txt" | Tee-Object registro.txt
+          if (-not (Select-String -Quiet 'INSTALACION TERMINADA' registro.txt)) { throw 'No termino' }
+          exit 0
   publicar:
-    needs: probar
+    needs: [probar, probar-sin-uv]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:

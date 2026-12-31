@@ -1,15 +1,13 @@
 """Prueba el servidor igual que lo usa Claude: lo arranca y llama sus herramientas."""
 import asyncio
-import logging
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 from mcp.client.stdio import stdio_client
-
-logging.disable(logging.CRITICAL)  # una de las pruebas provoca un error a propósito
 
 AQUI = Path(__file__).parent
 
@@ -18,7 +16,7 @@ async def main() -> None:
     entorno = {**os.environ, "MCP_TABLE_CPR_CARPETA": str(AQUI / "ejemplo")}
     params = StdioServerParameters(command=sys.executable, args=[str(AQUI / "server.py")], env=entorno)
     a = "metrado_ejemplo.csv"
-    async with Client(stdio_client(params)) as c:
+    async with Client(stdio_client(params, errlog=registro)) as c:
         print("Herramientas:", ", ".join(t.name for t in (await c.list_tools()).tools))
 
         async def usar(nombre, **args):
@@ -41,4 +39,11 @@ async def main() -> None:
     print("TODO OK")
 
 
-asyncio.run(main())
+# El servidor anota aquí sus errores; una de las pruebas provoca uno a propósito
+with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as registro:
+    try:
+        asyncio.run(main())
+    except BaseException:
+        registro.seek(0)
+        print(registro.read())
+        raise
