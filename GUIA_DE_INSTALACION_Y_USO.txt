@@ -1,0 +1,342 @@
+﻿============================================================================
+ MCP_Table_CPR 2.0.0
+ GUÍA DE INSTALACIÓN Y USO
+ Tablas de planificación de Revit desde una conversación con Claude
+
+ Elaborado por: Ing. Carlos Alberto Caparo Challco
+ Diciembre de 2026
+============================================================================
+
+Versión de prueba. Licencia por definir.
+Es un proyecto independiente, sin relación con Autodesk, pyRevit ni Anthropic.
+
+
+CONTENIDO
+
+  1. Qué hace
+  2. Qué necesitas
+  3. Instalación paso a paso
+  4. Comprobar que funciona
+  5. Cómo usarlo paso a paso
+  6. Ejemplos de pedidos para copiar
+  7. Cómo protege tu modelo
+  8. Problemas frecuentes
+  9. Límites
+ 10. Actualizar o desinstalar
+
+
+----------------------------------------------------------------------------
+1. QUÉ HACE
+----------------------------------------------------------------------------
+
+Conecta Claude con Revit para que pidas las cosas escribiendo en español:
+
+  - Crear, modificar, renombrar y eliminar tablas de planificación.
+  - Cambiar filtros, clasificación, totales, unidades, colores y títulos.
+  - Exportar tablas a Excel, con el ID de Revit de cada elemento.
+  - Llenar parámetros de los elementos desde el chat o desde un Excel.
+  - Calcular una fórmula y guardar el resultado en un parámetro.
+  - Buscar parámetros vacíos, datos repetidos y resumir metrados.
+
+No crea, mueve ni borra elementos del modelo.
+
+
+----------------------------------------------------------------------------
+2. QUÉ NECESITAS
+----------------------------------------------------------------------------
+
+  [ ] Windows 10 u 11, con internet durante la instalación.
+
+  [ ] Revit 2024, 2025, 2026 o 2027.
+      Probado en Revit 2024, 2025 y 2027.
+      Revit 2026: solo probado en simulación.
+
+  [ ] pyRevit 6.4.0 o posterior (gratuito).
+      Probado con pyRevit 7.0.1.
+      https://github.com/pyrevitlabs/pyRevit/releases
+
+  [ ] Claude Desktop, con tu sesión iniciada.
+      https://claude.ai/download
+
+  [ ] uv (gratuito). No lo busques: el instalador ofrece instalarlo.
+
+En una PC de empresa puede hacer falta el permiso del área de sistemas.
+
+
+----------------------------------------------------------------------------
+3. INSTALACIÓN PASO A PASO
+----------------------------------------------------------------------------
+
+PASO 1. INSTALAR pyRevit (si ya lo tienes, ve al paso 2)
+
+  1. Cierra Revit.
+  2. Entra a https://github.com/pyrevitlabs/pyRevit/releases
+  3. En la versión más reciente, descarga el instalador de "pyRevit".
+     No descargues el que dice "pyRevit CLI": ese no agrega la pestaña.
+  4. Ejecútalo y acepta las opciones que vienen marcadas.
+  5. Abre Revit. Si pregunta por el complemento, elige "Cargar siempre".
+  6. Comprueba que aparezca la pestaña "pyRevit".
+
+  Si no aparece en una versión de Revit, cierra Revit, abre el Símbolo del
+  sistema y escribe este comando con el año que te falta:
+
+      pyrevit attach master default 2024
+
+PASO 2. INSTALAR CLAUDE DESKTOP (si ya lo tienes, ve al paso 3)
+
+  1. Descárgalo de https://claude.ai/download e instálalo.
+  2. Ábrelo una vez e inicia sesión.
+
+INSTALACIÓN RÁPIDA (reemplaza los pasos 3 y 4)
+
+  1. Cierra Revit y Claude Desktop, también junto al reloj.
+  2. Descarga y abre con doble clic INSTALAR_MCP_Table_CPR.bat desde:
+     https://github.com/CarlosCPR/MCP_Table_CPR/releases/latest
+  3. Pulsa S si pide instalar uv, y escribe s para aceptar los cambios.
+  4. Sigue con el paso 5. Para actualizar, repite estos pasos.
+
+  Si no puedes usar GitHub, sigue los pasos 3 y 4 con el ZIP.
+
+PASO 3. EXTRAER LA CARPETA
+
+  1. Haz clic derecho en MCP_Table_CPR.zip > Extraer todo.
+  2. Extráela en un lugar fijo, por ejemplo C:\MCP_Table_CPR
+     No uses Descargas, un USB ni una carpeta de OneDrive.
+
+  IMPORTANTE: no muevas ni borres esa carpeta después. Claude usa el MCP
+  desde ahí. Si la mueves, repite el paso 4.
+
+PASO 4. EJECUTAR EL INSTALADOR
+
+  1. Guarda tu trabajo y cierra Revit.
+  2. Cierra Claude Desktop por completo: clic derecho en su icono, junto al
+     reloj de Windows > Salir.
+  3. Abre la carpeta extraída y haz doble clic en INSTALAR.bat
+  4. Si Windows muestra un aviso azul: Más información > Ejecutar de todas
+     formas.
+  5. Si dice que falta uv, pulsa S.
+  6. Espera. La primera vez descarga lo necesario y puede tardar unos
+     minutos. Debe aparecer: TODO OK
+  7. El instalador muestra qué va a cambiar. Escribe s y pulsa Enter.
+  8. Al final debe decir: INSTALACION TERMINADA
+
+  Qué hace el instalador:
+    - Copia la extensión MCP_Table_CPR.extension en la carpeta de pyRevit.
+    - Activa "Routes Server" en pyRevit, que es la conexión con Revit.
+    - Agrega MCP_Table_CPR a Claude Desktop, sin tocar tus otros MCP. Antes
+      guarda una copia de la configuración.
+    - Crea una clave propia de tu PC.
+    - Crea la carpeta Documentos\Excel-Revit para tus archivos.
+
+PASO 5. ABRIR TODO
+
+  1. Abre Revit con un proyecto.
+  2. Si Windows pregunta por el firewall para Revit, puedes cancelar: el MCP
+     solo usa conexiones dentro de tu PC.
+  3. Abre Claude Desktop.
+
+
+----------------------------------------------------------------------------
+4. COMPROBAR QUE FUNCIONA
+----------------------------------------------------------------------------
+
+  1. En Claude, inicia un chat nuevo y escribe:
+
+         ¿Hay conexión con Revit? Usa MCP_Table_CPR.
+
+  2. Si Claude pide permiso para usar la herramienta, acéptalo.
+  3. Debe responder con el nombre de tu modelo, la versión de Revit y la
+     cantidad de tablas.
+
+  Si no responde así, revisa la sección 8.
+
+
+----------------------------------------------------------------------------
+5. CÓMO USARLO PASO A PASO
+----------------------------------------------------------------------------
+
+ANTES DE EMPEZAR
+  - Practica primero en una COPIA de tu modelo.
+  - Deja Revit abierto con el proyecto, sin cuadros de diálogo abiertos ni
+    comandos a medias.
+
+PASO 1. CONOCER TU MODELO
+  Escribe:   Lista las tablas de mi modelo.
+  Escribe:   ¿Qué parámetros tiene la categoría Muros?
+  Usa después los nombres exactos que te muestre.
+
+PASO 2. PEDIR UN CAMBIO
+  Di qué tabla, qué columnas, qué filtros y en qué orden. Por ejemplo:
+
+      Crea una tabla de muros llamada METRADO DE MUROS con Tipo, Nivel y
+      Área. Clasifica por Nivel y Tipo, agrupa las filas y totaliza el Área.
+
+PASO 3. REVISAR LA VISTA PREVIA
+  Claude te muestra cómo quedaría. En ese momento el modelo no ha cambiado.
+  Revisa los nombres, la cantidad de elementos y los valores.
+
+PASO 4. APROBAR O CORREGIR
+  Si está bien:   Sí, aplícalo.
+  Si no:          Cambia el orden: primero Tipo y después Nivel.
+
+PASO 5. COMPROBAR EN REVIT
+  Mira el resultado en el Navegador de proyectos. Si no te convence, usa
+  Ctrl+Z en Revit.
+
+PASO 6. GUARDAR
+  El MCP no guarda el modelo. Guárdalo tú cuando estés conforme.
+
+LLENAR PARÁMETROS CON EXCEL
+  1. Escribe:   Exporta la tabla METRADO DE MUROS para rellenar.
+  2. Abre el Excel, en Documentos\Excel-Revit
+  3. Llena solo las celdas amarillas. No borres ni cambies las demás.
+  4. Guarda y cierra el Excel.
+  5. Escribe:   Ya completé el Excel, llévalo a Revit.
+  6. Revisa la vista previa, con el valor anterior y el nuevo, y aprueba.
+
+REVERTIR UN LLENADO DE PARÁMETROS
+  Cada vez que se escriben parámetros se crea un archivo Respaldo_*.xlsx
+  Escribe:   Revierte el último llenado con el respaldo.
+
+CON VARIOS REVIT ABIERTOS
+  Claude pregunta con cuál trabajar. Responde con el año o el nombre del
+  modelo:   Trabaja con Revit 2025.
+
+
+----------------------------------------------------------------------------
+6. EJEMPLOS DE PEDIDOS PARA COPIAR
+----------------------------------------------------------------------------
+
+Cambia los nombres por los de tu modelo.
+
+CREAR
+  - Duplica la tabla METRADO DE MUROS y deja solo los del Nivel 01.
+  - Crea una tabla de puertas solo con las que tienen Marca llena.
+  - Dame la plantilla de Excel para definir varias tablas a la vez.
+
+MODIFICAR
+  - En METRADO DE MUROS, quita el símbolo de unidad del Área y pon 3
+    decimales.
+  - Cambia el encabezado Área por Área (m²).
+  - Pon un subtotal por Nivel y el total general al final.
+  - Muestra solo los muros con área mayor a 50.
+  - Une Bloque y Nivel en una sola columna, separados por un guion.
+
+DAR FORMATO
+  - Pon los encabezados en negrita, centrados y con fondo gris.
+  - Agrega arriba una fila de título con el nombre del proyecto.
+  - Guarda el formato de esta tabla como plantilla "Metrados".
+  - Aplica la plantilla "Metrados" a estas tres tablas: ...
+
+LLENAR Y CALCULAR
+  - En la tabla METRADO DE MUROS, escribe Semana 03 en Comentarios donde el
+    Nivel sea Nivel 02.
+  - Calcula Área por 1.05 y guarda el resultado en el parámetro ...
+
+EXPORTAR Y REVISAR
+  - Exporta METRADO DE MUROS a Excel.
+  - En ese Excel, dime qué elementos tienen vacío el código de partida.
+  - Busca IDs repetidos.
+  - Resume el área por nivel.
+
+CONSEJOS PARA GASTAR MENOS
+  - Pide todos los cambios de una tabla en un solo mensaje.
+  - Para revisar muchos datos, pide un Excel en vez de verlos en el chat.
+  - Abre un chat nuevo para cada trabajo distinto.
+
+
+----------------------------------------------------------------------------
+7. CÓMO PROTEGE TU MODELO
+----------------------------------------------------------------------------
+
+  - Vista previa: Claude debe mostrarte el cambio y pedir tu aprobación.
+  - Permisos: Claude Desktop puede preguntar antes de usar cada herramienta.
+    Lee qué va a hacer antes de aceptar, sobre todo al confirmar cambios.
+  - Todo o nada: si una parte falla, no se aplica ninguna.
+  - Respaldo: al escribir parámetros se guardan los valores anteriores.
+  - Modelo correcto: si pides un cambio para un modelo y está activo otro, el
+    pedido se rechaza.
+  - Archivos: solo lee y escribe en la carpeta Documentos\Excel-Revit
+  - La conexión con Revit no sale de tu PC. Lo que Claude lee, como nombres
+    de tablas y las filas que muestra, sí forma parte de tu conversación con
+    Claude. Tenlo en cuenta con proyectos confidenciales.
+  - No compartas el archivo clave.txt de la carpeta .mcp_table_cpr
+
+
+----------------------------------------------------------------------------
+8. PROBLEMAS FRECUENTES
+----------------------------------------------------------------------------
+
+"No hay conexión con ningún Revit"
+  1. Revisa que Revit esté abierto, con un proyecto y sin cuadros de diálogo.
+  2. Revisa que aparezca la pestaña pyRevit en esa versión de Revit.
+  3. En Revit: pyRevit > Settings > Routes > activa Routes Server, guarda y
+     reinicia Revit.
+  4. Si sigue igual, cierra todo y ejecuta otra vez INSTALAR.bat
+
+Claude no muestra MCP_Table_CPR
+  1. Cierra Claude Desktop por completo, también junto al reloj, y ábrelo.
+  2. Mira Configuración > Desarrollador: ahí está el estado del MCP.
+  3. Si moviste la carpeta, ejecuta otra vez INSTALAR.bat
+
+La pestaña pyRevit no aparece en una versión de Revit
+  Usa el comando del paso 1 de la instalación, con el año que falta.
+
+No se puede leer o guardar un Excel
+  Cierra el Excel y repite el pedido.
+
+No encuentra una tabla o un parámetro
+  Pide primero la lista y usa el nombre exacto.
+
+El instalador dice NO SE COMPLETO
+  Toma una captura de la ventana completa. El motivo sale arriba del aviso.
+
+La red de la empresa bloquea las descargas
+  Pide a sistemas acceso a astral.sh, github.com y pypi.org
+
+
+----------------------------------------------------------------------------
+9. LÍMITES
+----------------------------------------------------------------------------
+
+  - No crea parámetros.
+  - No crea campos de fórmula dentro de una tabla: Revit no lo permite desde
+    un programa. Puede copiar los de otra tabla o guardar el resultado de un
+    cálculo como valor fijo.
+  - Ese valor fijo no se actualiza solo. Si el modelo cambia, vuelve a
+    calcular.
+  - En un cómputo de materiales, la hoja de IDs va por elemento y no por
+    material: no la uses para sumar metrados.
+  - La hoja de IDs no incluye elementos de modelos vinculados.
+  - Los bordes de celda se guardan, pero en una lámina pueden no
+    distinguirse si la cuadrícula está activada.
+  - El Excel es una foto del momento: si el modelo cambia, vuelve a exportar.
+  - Claude puede equivocarse. Verifica los metrados antes de usarlos en un
+    presupuesto o una valorización.
+
+
+----------------------------------------------------------------------------
+10. ACTUALIZAR O DESINSTALAR
+----------------------------------------------------------------------------
+
+ACTUALIZAR
+  1. Cierra Revit y Claude Desktop.
+  2. Reemplaza los archivos de la carpeta por los de la versión nueva.
+  3. Ejecuta INSTALAR.bat
+
+DESINSTALAR
+  1. Cierra Revit. En Claude Desktop entra a Configuración > Desarrollador >
+     Editar configuración, y borra el bloque "MCP_Table_CPR".
+  2. Cierra Claude Desktop por completo.
+  3. Pulsa Windows + R, escribe %APPDATA%\pyRevit\Extensions y borra la
+     carpeta MCP_Table_CPR.extension
+  4. Borra la carpeta MCP_Table_CPR que extrajiste.
+  5. Pulsa Windows + R, escribe %USERPROFILE%\.mcp_table_cpr y borra esa
+     carpeta.
+  Tus Excel de Documentos\Excel-Revit no se borran.
+
+
+============================================================================
+ Elaborado por: Ing. Carlos Alberto Caparo Challco
+ MCP_Table_CPR 2.0.0
+============================================================================

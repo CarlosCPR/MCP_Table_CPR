@@ -1,0 +1,11 @@
+Metrado de concreto (datos ficticios);;;;;;
+ID;Categoría;Nivel;Sector;Volumen;ID madre;Código partida
+1001;Muros;Piso 1;S1;10,00 m³;;02.01
+1002;Piezas;Piso 1;S1;6,00 m³;1001;02.01
+1003;Piezas;Piso 1;S2;4,00 m³;1001;
+1004;Columnas;Piso 1;S1;1,50 m³;;02.02
+1004;Columnas;Piso 1;S1;1,50 m³;;02.02
+1005;Losas;Piso 2;S1;12,25 m³;;
+1006;Vigas;Piso 2;;2,75 m³;;02.04
+1007;Vigas;Piso 2;S2;;;02.04
+Total general: 8;;;;38,00 m³;;

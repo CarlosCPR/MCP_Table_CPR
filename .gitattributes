@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+GUIA_DE_INSTALACION_Y_USO.txt text eol=crlf
+.gitattributes export-ignore
+.gitignore export-ignore
+.github export-ignore
+INSTALAR_MCP_Table_CPR.bat export-ignore
