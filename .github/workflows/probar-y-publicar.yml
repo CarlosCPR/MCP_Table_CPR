@@ -2,7 +2,7 @@ name: Probar y publicar
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+  workflow_dispatch:  # boton "Run workflow": prueba y publica la version de pyproject.toml
 permissions:
   contents: read
 jobs:
@@ -73,14 +73,17 @@ jobs:
           exit 0
   publicar:
     needs: [probar, probar-sin-uv]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Comprobar el numero de version
-        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" pyproject.toml
+      - name: Leer el numero de version
+        run: |
+          V=$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml)
+          test -n "$V"
+          echo "V=$V" >> "$GITHUB_ENV"
       - name: Armar el ZIP
         run: |
           git archive --prefix=MCP_Table_CPR/ -o MCP_Table_CPR.zip HEAD
@@ -88,4 +91,4 @@ jobs:
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" MCP_Table_CPR.zip MCP_Table_CPR.zip.sha256 INSTALAR_MCP_Table_CPR.bat GUIA_DE_INSTALACION_Y_USO.txt --title "MCP_Table_CPR ${GITHUB_REF_NAME#v}" --notes-file NOTAS.md
+        run: gh release create "v$V" --target "$GITHUB_SHA" MCP_Table_CPR.zip MCP_Table_CPR.zip.sha256 INSTALAR_MCP_Table_CPR.bat GUIA_DE_INSTALACION_Y_USO.txt --title "MCP_Table_CPR $V" --notes-file NOTAS.md
