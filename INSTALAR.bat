@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 >nul
+rem Evita que PowerShell cargue modulos de otra version
+set "PSModulePath="
 set PYTHONUTF8=1
 title Instalar MCP_Table_CPR
 cd /d "%~dp0"

@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 >nul
+rem Evita que PowerShell cargue modulos de otra version
+set "PSModulePath="
 title Instalar o actualizar MCP_Table_CPR
 echo ============================================================
 echo  MCP_Table_CPR: instalar o actualizar desde GitHub
