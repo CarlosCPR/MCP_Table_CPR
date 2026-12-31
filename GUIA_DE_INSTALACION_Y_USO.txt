@@ -7,7 +7,9 @@
  Diciembre de 2026
 ============================================================================
 
-Versión de prueba. Licencia por definir.
+Versión de prueba.
+Copyright (C) 2026 Carlos Alberto Caparo Challco.
+Software libre con licencia GPL v3, sin ninguna garantía. Ver el archivo LICENSE.
 Es un proyecto independiente, sin relación con Autodesk, pyRevit ni Anthropic.
 
 

@@ -32,13 +32,13 @@ echo Falta uv, el programa gratuito que instala Python y las librerias.
 echo Se descarga de su pagina oficial: https://astral.sh/uv
 choice /c SN /m "Instalarlo ahora (S = si, N = no)"
 if errorlevel 2 goto cancelado
-powershell -NoProfile -ExecutionPolicy ByPass -Command "irm https://astral.sh/uv/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy ByPass -Command "irm https://astral.sh/uv/install.ps1 | iex" <nul
 if not exist "%UV%" goto sinuv
 
 :probar
 echo.
 echo Paso 1 de 2. Preparando y probando. La primera vez puede tardar unos minutos.
-"%UV%" run probar.py
+"%UV%" run probar.py <nul
 if errorlevel 1 goto fallo
 echo.
 echo Paso 2 de 2. Registrando en Claude y en pyRevit.

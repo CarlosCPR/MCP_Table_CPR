@@ -1,6 +1,6 @@
 # MCP_Table_CPR
 
-Elaborado por: **Ing. Carlos Alberto Caparo Challco**. Versión 2.0.0, de prueba. Licencia por definir.
+Elaborado por: **Ing. Carlos Alberto Caparo Challco**. Versión 2.0.0, de prueba. Licencia [GPL v3](LICENSE).
 
 Servidor MCP que crea, edita, exporta y audita tablas de planificación de Revit 2024 a 2027, y escribe parámetros en sus elementos.
 
@@ -88,3 +88,11 @@ La extensión solo atiende pedidos con la clave guardada en `%USERPROFILE%\.mcp_
 - Revisa que haya un proyecto abierto y ningún cuadro de diálogo ni comando en curso en Revit.
 - Claude: Configuración > Desarrollador muestra el estado y los registros del servidor.
 - No uses `print()` en `server.py`: corta la conexión con Claude.
+
+## Licencia
+
+Copyright (C) 2026 Carlos Alberto Caparo Challco.
+
+Software libre bajo la [GNU General Public License v3](LICENSE): puedes usarlo, modificarlo y compartirlo, conservando esta licencia y la autoría. Se entrega **sin ninguna garantía**. Pruébalo primero en una copia de tu modelo y verifica los metrados antes de usarlos.
+
+Es un proyecto independiente, sin relación con Autodesk, pyRevit ni Anthropic.

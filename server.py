@@ -1,6 +1,7 @@
 """MCP_Table_CPR: crea tablas de planificación en Revit, las exporta a Excel y las audita.
 
 Elaborado por: Ing. Carlos Alberto Caparo Challco
+Copyright (C) 2026 Carlos Alberto Caparo Challco. Licencia GPL v3: ver LICENSE.
 
 Con Revit conversa a través de MCP_Table_CPR.extension (pyRevit Routes).
 

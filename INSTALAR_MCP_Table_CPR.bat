@@ -8,6 +8,7 @@ echo  https://github.com/CarlosCPR/MCP_Table_CPR
 echo ============================================================
 echo.
 set "ORIGEN=https://github.com/CarlosCPR/MCP_Table_CPR/releases/latest/download"
+if defined MCP_TABLE_CPR_ORIGEN set "ORIGEN=%MCP_TABLE_CPR_ORIGEN%"
 set "DESTINO=%LOCALAPPDATA%\MCP_Table_CPR"
 set "TRABAJO=%TEMP%\MCP_Table_CPR_%RANDOM%%RANDOM%"
 
@@ -26,12 +27,12 @@ goto abiertos
 :bajar
 echo Descargando la ultima version...
 mkdir "%TRABAJO%" 2>nul
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; $z=Join-Path $env:TRABAJO 'MCP_Table_CPR.zip'; Invoke-WebRequest -UseBasicParsing ($env:ORIGEN+'/MCP_Table_CPR.zip') -OutFile $z; Invoke-WebRequest -UseBasicParsing ($env:ORIGEN+'/MCP_Table_CPR.zip.sha256') -OutFile ($z+'.sha256')"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; $z=Join-Path $env:TRABAJO 'MCP_Table_CPR.zip'; Invoke-WebRequest -UseBasicParsing ($env:ORIGEN+'/MCP_Table_CPR.zip') -OutFile $z; Invoke-WebRequest -UseBasicParsing ($env:ORIGEN+'/MCP_Table_CPR.zip.sha256') -OutFile ($z+'.sha256')" <nul
 if errorlevel 1 goto sindescarga
 echo Comprobando la descarga...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $z=Join-Path $env:TRABAJO 'MCP_Table_CPR.zip'; $e=((Get-Content ($z+'.sha256') -Raw).Trim() -split '\s+')[0]; if ((Get-FileHash $z -Algorithm SHA256).Hash -ne $e) { exit 1 }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $z=Join-Path $env:TRABAJO 'MCP_Table_CPR.zip'; $e=((Get-Content ($z+'.sha256') -Raw).Trim() -split '\s+')[0]; if ((Get-FileHash $z -Algorithm SHA256).Hash -ne $e) { exit 1 }" <nul
 if errorlevel 1 goto danada
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $x=Join-Path $env:TRABAJO 'x'; Expand-Archive (Join-Path $env:TRABAJO 'MCP_Table_CPR.zip') $x; New-Item -ItemType Directory -Force $env:DESTINO | Out-Null; Copy-Item (Join-Path $x 'MCP_Table_CPR\*') $env:DESTINO -Recurse -Force"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $x=Join-Path $env:TRABAJO 'x'; Expand-Archive (Join-Path $env:TRABAJO 'MCP_Table_CPR.zip') $x; New-Item -ItemType Directory -Force $env:DESTINO | Out-Null; Copy-Item (Join-Path $x 'MCP_Table_CPR\*') $env:DESTINO -Recurse -Force" <nul
 if errorlevel 1 goto sincopiar
 rmdir /s /q "%TRABAJO%"
 echo Guardado en: %DESTINO%

@@ -2,6 +2,7 @@
 """Parte de MCP_Table_CPR que corre DENTRO de Revit (pyRevit).
 Compatible con IronPython 2.7 y 3.4, y con Revit 2024 a 2027.
 Elaborado por: Ing. Carlos Alberto Caparo Challco
+Copyright (C) 2026 Carlos Alberto Caparo Challco. Licencia GPL v3: ver LICENSE.
 
 Recibe pedidos del servidor MCP por HTTP local. Solo crea, modifica,
 renombra y elimina tablas de planificación, y escribe parámetros de elementos cuando el

@@ -5,3 +5,4 @@ GUIA_DE_INSTALACION_Y_USO.txt text eol=crlf
 .gitignore export-ignore
 .github export-ignore
 INSTALAR_MCP_Table_CPR.bat export-ignore
+NOTAS.md export-ignore
