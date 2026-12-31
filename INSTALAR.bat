@@ -32,8 +32,10 @@ set "UV=%USERPROFILE%\.local\bin\uv.exe"
 if exist "%UV%" goto probar
 echo Falta uv, el programa gratuito que instala Python y las librerias.
 echo Se descarga de su pagina oficial: https://astral.sh/uv
+if "%MCP_TABLE_CPR_SI%"=="1" goto traeruv
 choice /c SN /m "Instalarlo ahora (S = si, N = no)"
 if errorlevel 2 goto cancelado
+:traeruv
 powershell -NoProfile -ExecutionPolicy ByPass -Command "irm https://astral.sh/uv/install.ps1 | iex" <nul
 if not exist "%UV%" goto sinuv
 

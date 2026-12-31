@@ -67,9 +67,8 @@ jobs:
           $ErrorActionPreference = 'Stop'
           if (Get-Command uv -ErrorAction SilentlyContinue) { throw 'Esta PC ya tiene uv' }
           New-Item -ItemType Directory -Force (Join-Path $env:APPDATA 'Claude') | Out-Null
-          'S' * 5000 | Set-Content -NoNewline -Encoding ascii si.txt
           $env:MCP_TABLE_CPR_SI = '1'
-          cmd /c "INSTALAR.bat < si.txt" | Tee-Object registro.txt
+          cmd /c "INSTALAR.bat < nul" | Tee-Object registro.txt
           if (-not (Select-String -Quiet 'INSTALACION TERMINADA' registro.txt)) { throw 'No termino' }
           exit 0
   publicar:
