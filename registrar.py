@@ -89,7 +89,8 @@ if PYREVIT:
     print("Se activa Routes Server en la configuración de pyRevit.")
 else:
     print("AVISO: no encontré pyRevit. Puedes seguir, pero sin pyRevit el MCP no se conecta a Revit.")
-if input("¿Guardar? (s/n): ").strip().lower() != "s":
+# MCP_TABLE_CPR_SI=1 instala sin preguntar: lo usan las pruebas automáticas
+if os.environ.get("MCP_TABLE_CPR_SI") != "1" and input("¿Guardar? (s/n): ").strip().lower() != "s":
     sys.exit("Sin cambios.")
 shutil.copytree(origen, destino, dirs_exist_ok=True)
 clave.parent.mkdir(exist_ok=True)

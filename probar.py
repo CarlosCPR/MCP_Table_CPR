@@ -1,5 +1,6 @@
 """Prueba el servidor igual que lo usa Claude: lo arranca y llama sus herramientas."""
 import asyncio
+import logging
 import json
 import os
 import sys
@@ -7,6 +8,8 @@ from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 from mcp.client.stdio import stdio_client
+
+logging.disable(logging.CRITICAL)  # una de las pruebas provoca un error a propósito
 
 AQUI = Path(__file__).parent
 

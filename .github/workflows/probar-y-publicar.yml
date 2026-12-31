@@ -27,12 +27,12 @@ jobs:
           $claude = Join-Path $env:APPDATA 'Claude'
           New-Item -ItemType Directory -Force $claude | Out-Null
           '{"mcpServers":{"otro":{"command":"x"}}}' | Set-Content -Encoding utf8 (Join-Path $claude 'claude_desktop_config.json')
-          "s`r`n`r`n" | Set-Content -NoNewline -Encoding ascii entrada.txt
           $web = Start-Process python -ArgumentList '-m','http.server','8765','--bind','127.0.0.1','--directory','salida' -PassThru
           Start-Sleep 3
+          $env:MCP_TABLE_CPR_SI = '1'
           $env:MCP_TABLE_CPR_ORIGEN = 'http://127.0.0.1:8765'
           foreach ($vez in 1, 2) {
-            cmd /c "INSTALAR_MCP_Table_CPR.bat < entrada.txt" | Tee-Object registro.txt
+            cmd /c "INSTALAR_MCP_Table_CPR.bat < nul" | Tee-Object registro.txt
             if (-not (Select-String -Quiet 'INSTALACION TERMINADA' registro.txt)) { throw "No termino la vez $vez" }
           }
           $destino = Join-Path $env:LOCALAPPDATA 'MCP_Table_CPR'
@@ -49,7 +49,7 @@ jobs:
           Remove-Item -Recurse -Force $destino
           'x' | Add-Content salida/MCP_Table_CPR.zip.sha256
           (Get-Content -Raw salida/MCP_Table_CPR.zip.sha256) -replace '^.{4}', '0000' | Set-Content salida/MCP_Table_CPR.zip.sha256
-          cmd /c "INSTALAR_MCP_Table_CPR.bat < entrada.txt" | Tee-Object registro.txt
+          cmd /c "INSTALAR_MCP_Table_CPR.bat < nul" | Tee-Object registro.txt
           if (Test-Path $destino) { throw 'Instalo una descarga alterada' }
           Write-Host 'Descarga alterada: rechazada'
           Stop-Process $web.Id
